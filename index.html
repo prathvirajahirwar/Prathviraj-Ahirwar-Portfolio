@@ -54,14 +54,14 @@
     height: 100%;
   }
 
-  /* ---------- Page ---------- */
+  /* ------ Page ------ */
   :root { --nav-h: 72px; --accent: #0ea5e9; --ease: cubic-bezier(.76, 0, .24, 1); }
   html { scroll-behavior: smooth; }
   .page-section[id] { scroll-margin-top: var(--nav-h); }
   html.menu-lock, body.menu-lock { overflow: hidden; }
   .page-section { min-height: 100vh; min-height: 100svh; }
 
-  /* ---------- Hero ---------- */
+  /* ------ Hero ------ */
   :root { --hero-pad: clamp(20px, 6vw, 96px); }
   .hero {
     display: flex; align-items: flex-start; overflow-x: clip;
@@ -74,7 +74,7 @@
   .tech-line { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* ---------- Glass badge ---------- */
+  /* ------ Glass badge ------ */
   .hero-badge {
     position: relative; z-index: 2; display: flex; align-items: center; width: fit-content;
     margin-bottom: clamp(36px, 4.2vw, 54px); padding: 9px 18px;
@@ -94,7 +94,7 @@
     border-radius: inherit;
   }
 
-  /* ---------- Hero buttons ---------- */
+  /* ------ Hero buttons ------ */
   .hero-content { width: 100%; }
   .hero-cta { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(22px, 3.2vw, 40px);
     /* whole row fades + slides up once (no scaling), hidden until its delay ends so nothing flashes at the wrong size */
@@ -165,7 +165,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .btn::before, .btn-talk, .hero-cta { animation: none; } }
 
-  /* ---------- Navbar ---------- */
+  /* ------- Navbar ------- */
   .navbar {
     position: fixed; top: 0; left: 0; width: 100%;
     height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
@@ -208,7 +208,7 @@
   .roll::after { content: attr(data-text); position: absolute; left: 0; top: 100%; color: var(--accent); }
   .nav-link:hover .roll > span, .nav-link:hover .roll::after { transform: translateY(-100%); }
 
-  /* ---------- Shiny black ---------- */
+  /* ------- Shiny black ------- */
   .shiny {
     position: relative; overflow: hidden; color: #fff;
     background: linear-gradient(120deg, #050505 0%, #2b2b2b 45%, #050505 100%);
@@ -224,7 +224,7 @@
   @keyframes shineS { 0% { transform: translateX(-150%) skewX(-20deg); } 55%, 100% { transform: translateX(350%) skewX(-20deg); } }
   @keyframes sheen { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
 
-  /* ---------- TALK button (desktop) ---------- */
+  /* -------- TALK button (desktop) -------- */
   .talk-wrap { position: relative; width: 122px; height: 44px; flex: none; transition: width .65s var(--ease); }
   .talk-wrap:hover, .talk-wrap:focus-within { width: var(--talk-w, 262px); }
   .talk-btn {
@@ -247,7 +247,7 @@
   .talk-arrow svg { width: 14px; height: 14px; }
   .talk-wrap:hover .talk-arrow { transform: rotate(45deg); }
 
-  /* ---------- Mobile toggle ---------- */
+  /* -------- Mobile toggle -------- */
   .menu-toggle {
     display: none; align-items: center; gap: .5rem; min-height: 44px; padding: 12px 4px;
     background: transparent; border: 0; cursor: pointer; color: #0a0a0a;
@@ -261,7 +261,7 @@
   .toggle-icon i { position: absolute; left: 50%; top: 50%; width: 100%; height: 2px; background: currentColor; border-radius: 2px; transform: translate(-50%, -50%); }
   .toggle-icon i.v { transform: translate(-50%, -50%) rotate(90deg); }
 
-  /* ---------- Mobile staggered menu ---------- */
+  /* -------- Mobile staggered menu -------- */
   .sm-wrap { display: none; }
   .sm-prelayers { position: absolute; inset: 0; pointer-events: none; }
   .sm-prelayer { position: absolute; inset: 0; }
@@ -307,14 +307,14 @@
     html { scroll-behavior: auto; }
   }
 
-  /* ---------- Hero layout: text left + profile card right (desktop), card below (mobile) ---------- */
+  /* -------- Hero layout: text left + profile card right (desktop), card below (mobile) -------- */
   .hero-inner { width: 100%; display: grid; grid-template-columns: minmax(0,1fr); gap: clamp(84px, 20vw, 112px); align-items: center; }
   @media (min-width: 960px) { .hero-inner { grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); gap: clamp(24px, 4vw, 72px); } }
   @media (min-width: 960px) { .hero-visual { top: 6px; } }
   .hero-visual { position: relative; min-width: 0; display: flex; justify-content: center; transition: opacity 1s ease, transform 1.3s cubic-bezier(.22,1,.36,1); }
   .jsv .hero-visual:not(.in) { opacity: 0; transform: translateY(48px) scale(.92); }
 
-  /* ---------- Profile card + orbiting AI tools ---------- */
+  /* -------- Profile card + orbiting AI tools -------- */
   .stage { position: relative; width: min(100%, 520px); aspect-ratio: 1 / 1.1; isolation: isolate; --ts: 58px; }
   @media (min-width: 960px) { .stage { width: min(100%, 520px, calc((100svh - var(--nav-h) - 130px) / 1.1)); } }
   .fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -349,7 +349,7 @@
   @keyframes tglow { 50% { opacity: calc(var(--go, .3) * 1.5); transform: scale(1.1); } }
   @media (prefers-reduced-motion: reduce) { .p-float, .p-tilt, .tile::before { animation: none; } .hero-visual { transition: none; } }
 
-  /* ---------- Profile card (About) ---------- */
+  /* ------- Profile card (About) ------- */
   .pc-section { position: relative; padding: clamp(26px, 5vw, 64px) var(--hero-pad) clamp(70px, 10vw, 120px); font-family: "Outfit", "Segoe UI", system-ui, sans-serif; }
   .pc { --av: clamp(112px, 27vw, 200px); position: relative; max-width: 860px; margin: 0 auto; padding-top: calc(var(--av) * .47); }
   .pc-card { position: relative; background: #fff; color: #0a0a0a; border-radius: 28px; padding: calc(var(--av) * .53 + clamp(22px, 4.4vw, 36px)) clamp(22px, 5.4vw, 52px) clamp(24px, 4vw, 36px); }
