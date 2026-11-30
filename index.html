@@ -55,7 +55,12 @@
   }
 
   /* ------ Page ------ */
-  :root { --nav-h: 72px; --accent: #0ea5e9; --ease: cubic-bezier(.76, 0, .24, 1); }
+  :root {
+   --nav-h: 72px;
+   --accent: #0ea5e9;
+   --ease: cubic-bezier(.76, 0, .24, 1);
+  }
+ 
   html { scroll-behavior: smooth; }
   .page-section[id] { scroll-margin-top: var(--nav-h); }
   html.menu-lock, body.menu-lock { overflow: hidden; }
