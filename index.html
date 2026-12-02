@@ -66,7 +66,7 @@
   html.menu-lock, body.menu-lock { overflow: hidden; }
   .page-section { min-height: 100vh; min-height: 100svh; }
 
-  /* ------ Hero ------ */
+  /* ------ Hero Section ------ */
   :root { --hero-pad: clamp(20px, 6vw, 96px); }
   .hero {
     display: flex; align-items: flex-start; overflow-x: clip;
@@ -92,7 +92,6 @@
     text-transform: uppercase; line-height: 1.3; white-space: nowrap;
   }
 
-  /* logo fills the rounded box completely: no background behind it, so no dark edge can show through */
   .brand-mark img {
     display: block; width: 100%; height: 100%;
     object-fit: cover; object-position: center;
@@ -170,7 +169,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .btn::before, .btn-talk, .hero-cta { animation: none; } }
 
-  /* ------- Navbar ------- */
+  /* ------- Navigation Bar ------- */
   .navbar {
     position: fixed; top: 0; left: 0; width: 100%;
     height: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
@@ -193,19 +192,50 @@
     display: inline-flex; overflow: hidden; padding-bottom: .12em;
     font-weight: 600; font-size: 1.4rem; letter-spacing: .01em; white-space: nowrap;
   }
-  .brand-name .ch { display: inline-block; }
+ 
+  .brand-name .ch {
+    display: inline-block;
+  }
 
-  .nav-right { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); }
-  .nav-links { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 38px); list-style: none; margin: 0; padding: 0; }
+  .nav-right {
+    display: flex;
+    align-items:center;
+    gap: clamp(20px, 3vw, 40px);
+  }
+ 
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.6vw, 38px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+ 
   .nav-link {
-    position: relative; display: inline-block; padding: 8px 2px;
-    font-weight: 500; font-size: .98rem; letter-spacing: .14em;
-    color: #0a0a0a; text-decoration: none;
+    position: relative;
+    display: inline-block;
+    padding: 8px 2px;
+    font-weight: 500;
+    font-size: .98rem;
+    letter-spacing: .14em;
+    color: #0a0a0a;
+    text-decoration: none;
   }
+ 
   .nav-link::before {
-    content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: #0a0a0a;
-    transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease);
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: #0a0a0a;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .5s var(--ease);
   }
+ 
   .nav-link:hover::before, .nav-link.active::before { transform: scaleX(1); transform-origin: left; }
   .nav-link:focus-visible, .brand:focus-visible, .menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
   .roll { position: relative; display: block; overflow: hidden; height: 1.25em; line-height: 1.25em; }
@@ -215,14 +245,24 @@
 
   /* ------- Shiny black ------- */
   .shiny {
-    position: relative; overflow: hidden; color: #fff;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
     background: linear-gradient(120deg, #050505 0%, #2b2b2b 45%, #050505 100%);
-    background-size: 220% 100%; animation: sheen 5s ease-in-out infinite;
+    background-size: 220% 100%;
+    animation: sheen 5s ease-in-out infinite;
   }
   .shiny::before {
-    content: ""; position: absolute; top: 0; left: 0; width: 40%; height: 100%;
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 100%;
     background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
-    transform: translateX(-150%) skewX(-20deg); animation: shineS 3.2s ease-in-out infinite; pointer-events: none;
+    transform: translateX(-150%) skewX(-20deg);
+    animation: shineS 3.2s ease-in-out infinite;
+    pointer-events: none;
   }
   .shiny:hover::before { animation-duration: 1.4s; }
   @keyframes shineB { 0% { transform: translateX(-158%) skewX(-20deg); } 55%, 100% { transform: translateX(368%) skewX(-20deg); } }
