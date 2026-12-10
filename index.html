@@ -110,7 +110,7 @@
   }
   .btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .btn > * { position: relative; z-index: 2; }
-  .btn::after { /* cursor-following glow (mouse only) */
+  .btn::after { 
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .4s ease;
     background: radial-gradient(130px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.55), transparent 70%);
   }
